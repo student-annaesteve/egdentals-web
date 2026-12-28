@@ -71,7 +71,6 @@ p, h1, h2, h3, figure { margin: 0; }
   letter-spacing: -0.02em;
   margin-bottom: var(--s3);
 }
-.dot { color: var(--main); }
 .subtitle {
   font-family: var(--f-head);
   font-weight: 400;
