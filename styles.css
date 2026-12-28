@@ -218,28 +218,28 @@ html { scroll-padding-top: 96px; }
   width: 100%;
   max-width: 280px;
   aspect-ratio: 328 / 457;
-  background: var(--main);
+  background: var(--bg);
   overflow: hidden;
   margin-bottom: var(--s3);
   outline: none;
   cursor: default;
 }
-.tile-num,
-.tile-title {
+/* number sits just above the title, both at the bottom of the tile */
+.tile-label {
   position: absolute;
-  left: var(--s3);
-  color: var(--ink);
+  left: 0;
+  bottom: 0;
   transition: opacity 0.3s ease;
 }
 .tile-num {
-  top: var(--s2);
+  display: block;
   font-family: var(--f-head);
   font-weight: 700;
   font-size: clamp(4rem, 8vw, 6rem);
   line-height: 1;
+  margin-bottom: var(--s1);
 }
 .tile-title {
-  bottom: var(--s3);
   font-family: var(--f-head);
   font-weight: 400;
   font-size: var(--t-subtitle);
@@ -259,18 +259,25 @@ html { scroll-padding-top: 96px; }
 .tile-img-1 { background-position: 11% 0; }   /* gabinet */
 .tile-img-2 { background-position: 49.5% 0; } /* sala d'espera */
 .tile-img-3 { background-position: 88% 0; }   /* fulles */
+
+/* text under the tile: hidden until the tile is hovered */
+.step .body,
+.step .comment {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
 .tile:hover .tile-img,
-.tile:focus-visible .tile-img,
-.tile:active .tile-img { opacity: 1; }
-.tile:hover .tile-num,
-.tile:hover .tile-title,
-.tile:focus-visible .tile-num,
-.tile:focus-visible .tile-title,
-.tile:active .tile-num,
-.tile:active .tile-title { opacity: 0; }
+.tile:focus .tile-img,
+.tile:hover ~ .body,
+.tile:hover ~ .comment,
+.tile:focus ~ .body,
+.tile:focus ~ .comment { opacity: 1; }
+.tile:hover .tile-label,
+.tile:focus .tile-label { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile-img, .tile-num, .tile-title { transition: none; }
+  .tile-img, .tile-label, .step .body, .step .comment { transition: none; }
 }
 
 .step .body { margin-bottom: var(--s1); }
