@@ -110,6 +110,14 @@ p, h1, h2, h3, figure { margin: 0; }
   transition: background 0.2s;
 }
 .btn:hover { background: #d2bb8c; }
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--main);
+  padding: var(--s1) var(--s2);
+  font-size: var(--t-comment);
+  line-height: 1.6;
+}
+.btn-outline:hover { background: var(--main); }
 
 /* compact bar, shown after scrolling past the header */
 .mini-bar {
@@ -179,7 +187,7 @@ html { scroll-padding-top: 96px; }
   .header-inner { gap: var(--s2); align-items: flex-start; }
   .header-logo { width: 64px; }
   .header-actions { gap: var(--s2); }
-  .header-actions .btn { padding: var(--s2); font-size: var(--t-comment); white-space: nowrap; }
+  .header-actions .btn { white-space: nowrap; }
   .nav { gap: var(--s2); }
 }
 
