@@ -36,6 +36,21 @@
 </head>
 <body>
 
+  <div class="mini-bar" aria-hidden="true">
+    <div class="wrap mini-inner">
+      <a class="brand" href="#inici" tabindex="-1">
+        <img src="assets/logo.png" alt="" width="40" height="40">
+        <span>EGdentals</span>
+      </a>
+      <nav class="nav mini-nav">
+        <a href="#tractaments" tabindex="-1">Tractaments</a>
+        <a href="#visites" tabindex="-1">Visites</a>
+        <a href="#contacte" tabindex="-1">Contacte</a>
+      </nav>
+      <a class="btn btn-small" href="tel:+34972881410" tabindex="-1">Trucar →</a>
+    </div>
+  </div>
+
   <header id="inici" class="site-header">
     <div class="wrap header-inner">
       <img class="header-logo" src="assets/logo.png" alt="Logotip EGdentals" width="715" height="722">
@@ -120,6 +135,21 @@
       <p class="caption">© Clínica EGdentals · Dra. Elisabet Gallifa · Puigcerdà</p>
     </div>
   </footer>
+
+  <script>
+    // Show the compact bar once the main header has scrolled out of view.
+    (function () {
+      var bar = document.querySelector('.mini-bar');
+      var header = document.querySelector('.site-header');
+      if (!('IntersectionObserver' in window) || !bar || !header) return;
+      new IntersectionObserver(function (entries) {
+        var hidden = !entries[0].isIntersecting;
+        bar.classList.toggle('is-visible', hidden);
+        bar.setAttribute('aria-hidden', String(!hidden));
+        bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = hidden ? 0 : -1; });
+      }).observe(header);
+    })();
+  </script>
 
 </body>
 </html>
