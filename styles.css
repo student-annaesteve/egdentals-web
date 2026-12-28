@@ -118,7 +118,7 @@ p, h1, h2, h3, figure { margin: 0; }
   left: 0;
   right: 0;
   z-index: 10;
-  background: rgba(222, 204, 166, 0.6); /* logo beige, transparent */
+  background: rgba(236, 224, 200, 0.8); /* softer, lighter beige, slightly transparent */
   backdrop-filter: blur(8px);
   transform: translateY(-100%);
   transition: transform 0.25s ease;
@@ -128,8 +128,8 @@ p, h1, h2, h3, figure { margin: 0; }
   display: flex;
   align-items: center;
   gap: var(--s3);
-  padding-top: var(--s1);
-  padding-bottom: var(--s1);
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 .brand {
   display: flex;
@@ -139,14 +139,14 @@ p, h1, h2, h3, figure { margin: 0; }
   font-family: var(--f-head);
   font-weight: 700;
 }
-.brand img { width: 48px; height: 48px; }
+.brand img { width: 56px; height: 56px; }
 .mini-nav { margin-left: auto; }
 .mini-bar .nav a { color: var(--ink); }
 .mini-bar .nav a:hover { color: #000; }
 .mini-bar .btn { background: rgba(222, 204, 166, 0.35); } /* even more transparent than the bar */
 .mini-bar .btn:hover { background: var(--main); } /* solid beige on hover */
 .btn-small { padding: var(--s1) var(--s2); font-size: var(--t-comment); }
-html { scroll-padding-top: 80px; }
+html { scroll-padding-top: 96px; }
 
 @media (max-width: 640px) {
   .mini-bar .mini-nav { display: none; }
