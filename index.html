@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;500&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -137,17 +137,24 @@
   </footer>
 
   <script>
-    // Show the compact bar once the main header has scrolled out of view.
+    // Show the compact bar only once the page is scrolled below the main header.
     (function () {
       var bar = document.querySelector('.mini-bar');
       var header = document.querySelector('.site-header');
-      if (!('IntersectionObserver' in window) || !bar || !header) return;
-      new IntersectionObserver(function (entries) {
-        var hidden = !entries[0].isIntersecting;
-        bar.classList.toggle('is-visible', hidden);
-        bar.setAttribute('aria-hidden', String(!hidden));
-        bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = hidden ? 0 : -1; });
-      }).observe(header);
+      if (!bar || !header) return;
+      var links = bar.querySelectorAll('a');
+      var shown = false;
+      function update() {
+        var below = window.scrollY > header.offsetTop + header.offsetHeight;
+        if (below === shown) return;
+        shown = below;
+        bar.classList.toggle('is-visible', shown);
+        bar.setAttribute('aria-hidden', String(!shown));
+        links.forEach(function (a) { a.tabIndex = shown ? 0 : -1; });
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
     })();
   </script>
 
