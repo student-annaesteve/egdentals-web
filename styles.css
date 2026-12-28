@@ -118,7 +118,7 @@ p, h1, h2, h3, figure { margin: 0; }
   left: 0;
   right: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
   transform: translateY(-100%);
@@ -140,10 +140,10 @@ p, h1, h2, h3, figure { margin: 0; }
   font-family: var(--f-head);
   font-weight: 700;
 }
-.brand img { width: 40px; height: 40px; }
+.brand img { width: 48px; height: 48px; }
 .mini-nav { margin-left: auto; }
 .btn-small { padding: var(--s1) var(--s2); font-size: var(--t-comment); }
-html { scroll-padding-top: 72px; }
+html { scroll-padding-top: 80px; }
 
 @media (max-width: 640px) {
   .mini-bar .mini-nav { display: none; }
