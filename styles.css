@@ -302,12 +302,16 @@ html { scroll-padding-top: 96px; }
 /* image hidden until hover / focus / tap */
 .tile-img {
   position: absolute;
-  inset: 0;
+  left: 0;
+  bottom: 0;
+  /* a bit smaller at rest; grows to the full E proportions when active */
+  width: 72%;
+  height: 72%;
   background-image: url("assets/clinica.jpg");
   background-size: auto 100%;
   background-repeat: no-repeat;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, width 0.35s ease, height 0.35s ease;
 }
 /* the banner holds three photos side by side; centre one in each tile */
 .tile-img-1 { background-position: 11% 0; }   /* gabinet */
@@ -321,6 +325,8 @@ html { scroll-padding-top: 96px; }
   transition: opacity 0.3s ease;
 }
 
+.tile:hover .tile-img,
+.tile:focus .tile-img { width: 100%; height: 100%; }
 .tile:hover .tile-img,
 .tile:focus .tile-img,
 .tile:hover ~ .body,
