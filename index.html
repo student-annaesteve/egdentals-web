@@ -212,6 +212,16 @@
       window.addEventListener('resize', update);
       update();
     })();
+
+    // Visites tiles: click opens a tile (via focus); clicking it again closes it.
+    document.querySelectorAll('.tile').forEach(function (tile) {
+      tile.addEventListener('mousedown', function (e) {
+        if (document.activeElement === tile) { e.preventDefault(); tile.blur(); }
+      });
+      tile.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') tile.blur();
+      });
+    });
   </script>
 
 </body>
