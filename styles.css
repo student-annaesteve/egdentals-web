@@ -216,18 +216,48 @@ html { scroll-padding-top: 96px; }
   column-gap: var(--s4);
 }
 .treatments li {
-  font-family: var(--f-head);
-  font-size: var(--t-subtitle);
-  line-height: 1.3;
   padding: var(--s2) 0 var(--s3);
   border-top: 1px solid var(--line);
+  outline: none;
 }
+.tr-name {
+  font-family: var(--f-head);
+  font-weight: 400;
+  font-size: var(--t-subtitle);
+  line-height: 1.3;
+  margin-bottom: var(--s2);
+}
+/* description + technical drawing: hidden until hover / focus / tap */
+.tr-detail {
+  display: grid;
+  grid-template-columns: 1fr 64px;
+  gap: var(--s2);
+  align-items: start;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.treatments li:hover .tr-detail,
+.treatments li:focus .tr-detail { opacity: 1; }
+.tr-draw {
+  width: 64px;
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tr-draw .d-accent { stroke: var(--main-dark); }
+.tr-draw .d-guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+
 @media (max-width: 800px) {
   .treatments { grid-template-columns: 1fr 1fr; column-gap: var(--s3); }
 }
 @media (max-width: 480px) {
   .treatments { grid-template-columns: 1fr; }
-  .treatments li { padding: var(--s2) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr-detail { transition: none; }
 }
 
 /* visites: three equal columns */
